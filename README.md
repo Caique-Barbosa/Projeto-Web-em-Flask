@@ -18,38 +18,12 @@ Projeto acadêmico desenvolvido em **Python** com **Flask**, aplicando a arquite
 - `run.py`: ponto de entrada que cria as tabelas e inicia o servidor.
 
 ## Como Executar Localmente
-
-### 1. Banco de dados MySQL
-1. Instale o **MySQL Server 8.x** e deixe o serviço rodando na porta `3306`.
-2. Crie o banco, a tabela `usuarios` e os usuários de exemplo executando o script do guia (pelo MySQL Workbench ou pelo terminal):
+1. Crie e ative um ambiente virtual (`venv`) e instale as dependências:
    ```bash
-   mysql -u root -p < database/schema.sql
+   pip install -r requirements.txt
    ```
-   Usuários criados pelo script:
-
-   | E-mail | Senha | Tipo |
-   |---|---|---|
-   | `admin@email.com` | `admin123` | admin |
-   | `marlon@email.com` | `senha123` | comum |
-
-### 2. Variáveis de ambiente
-Copie `.env.example` para `.env` na raiz do projeto e ajuste a senha do MySQL:
-```env
-SECRET_KEY=sua_chave_secreta_super_segura_123
-DATABASE_URL=mysql+pymysql://root:SUA_SENHA@localhost:3306/meu_banco_flask
-```
-
-### 3. Ambiente virtual e dependências
-```bash
-python -m venv venv
-.\venv\Scripts\Activate.ps1       # Windows PowerShell
-source venv/bin/activate          # Linux / macOS
-pip install -r requirements.txt
-```
-> O pacote `cryptography` é necessário para o PyMySQL autenticar no MySQL 8 (`caching_sha2_password`).
-
-### 4. Executar
-```bash
-python run.py
-```
-Acesse http://127.0.0.1:5000. O `run.py` executa `db.create_all()`, então a tabela também é criada automaticamente se ainda não existir (o banco `meu_banco_flask` precisa existir).
+2. Configure o arquivo `.env` na raiz com `SECRET_KEY` e `DATABASE_URL` apontando para o MySQL.
+3. Execute a aplicação:
+   ```bash
+   python run.py
+   ```
